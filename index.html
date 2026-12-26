@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style> /* CSS */
+
+        *{
+
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+
+        }
+
+        body{
+
+            display: flex;
+
+            height: 100vh;
+
+            background: linear-gradient(135deg, rgb(11, 11, 31), rgb(60, 20, 100));
+            color: white;
+            
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 1rem;
+
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        div#conteiner{
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: space-evenly;
+
+        }
+
+        div.caixa{
+
+            width: 350px;
+            height: 36vh;
+
+            padding: 32px;
+
+            background-color: rgba(39, 39, 90, 0.548);
+
+            border-radius: 50px 0px 50px 0px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: start;
+            align-items: center;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.651);
+
+        }
+        
+        h1{
+
+            margin-bottom: 20px;
+            
+            text-align: center;
+
+            text-shadow: 0 2px 10px rgba(112, 36, 184, 0.5);
+
+        }
+
+        input{
+
+            width: 80%;
+
+            border-radius: 6px;
+
+            border: none;
+
+            padding: 10px;
+
+            margin-bottom: 24px;
+
+        }
+
+        button{
+
+            width: 30%;
+
+            background-color: rgba(112, 36, 184, 0.863);
+            color: white;
+
+            border: none;
+
+            cursor: pointer;
+
+            padding: 8px;
+
+            border-radius: 6px;
+
+            margin-bottom: 7px;
+
+        }
+
+    </style>
+</head>
+<body> <!-- HTML -->
+
+    <div id="conteiner">
+
+        <div class="caixa">
+
+            <h1>Celsius para Fahrenheit</h1>
+
+            <input type="number" id="celsius" placeholder="Digite a Temp em °C: ">
+
+            <button onclick="converter()">Converter</button>
+
+            <p id="resultado"></p>
+
+        </div>
+
+        <div class="caixa">
+
+            <h1>Fahrenheit para Celsius</h1>
+
+            <input type="number" id="fahrenheit" placeholder="Digite a Temp em °F: ">
+
+            <button onclick="converter2()">Converter</button>
+
+            <p id="resultado2"></p>
+
+        </div>
+
+    </div>    
+
+    <script> /* JavaScript */
+
+        function converter() {
+
+            let c = document.getElementById('celsius').value 
+            let resultado = document.getElementById('resultado');
+
+            if (c === '') {
+
+                resultado.innerHTML = 'Digita logo aí pô'
+
+            } else{
+
+                let f = (Number(c) * 1.8) + 32
+                resultado.innerHTML = `${c} °C é igual a: ${f} Fahrenheit` 
+
+            }
+
+        }
+
+        function converter2() {
+
+            let f = document.getElementById('fahrenheit').value 
+            let resultado = document.getElementById('resultado2');
+
+            if (f === '') {
+
+                resultado.innerHTML = 'Digita logo aí pô'
+
+            } else{
+
+                let c = (Number(f) - 32) / 1.8
+                resultado.innerHTML = `${f} °F é igual a: ${c.toFixed(1)} Celsius` 
+
+            }
+
+        }
+
+    </script>
+    
+</body>
+</html>
